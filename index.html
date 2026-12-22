@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-text-size="standard" data-width="standard">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arduino - Wikipedia</title>
+  <meta name="description" content="Arduino is an open-source hardware and software company, project, and user community that designs and manufactures single-board microcontrollers and microcontroller kits.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main-content">Jump to content</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Header (Vector 2022 Top Bar)
+       ====================================================================== -->
+  <header class="wiki-header" role="banner">
+    <div class="wiki-header-inner">
+      <div class="header-start">
+        <button type="button" class="icon-btn" id="menu-toggle-btn" aria-label="Toggle table of contents" title="Toggle table of contents">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="4" width="16" height="2" rx="1"/>
+            <rect x="2" y="9" width="16" height="2" rx="1"/>
+            <rect x="2" y="14" width="16" height="2" rx="1"/>
+          </svg>
+        </button>
+
+        <a href="#top" class="brand-link" aria-label="Wikipedia Home">
+          <!-- Minimalist Vector Globe Emblem -->
+          <svg class="brand-globe" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <radialGradient id="globeGrad" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#f8f9fa"/>
+                <stop offset="65%" stop-color="#d8dce0"/>
+                <stop offset="100%" stop-color="#a2a9b1"/>
+              </radialGradient>
+            </defs>
+            <circle cx="24" cy="24" r="21" fill="url(#globeGrad)" stroke="#72777d" stroke-width="1.2"/>
+            <ellipse cx="24" cy="24" rx="10" ry="20.5" fill="none" stroke="#6d7379" stroke-width="1"/>
+            <ellipse cx="24" cy="24" rx="20.5" ry="7.5" fill="none" stroke="#6d7379" stroke-width="1"/>
+            <line x1="6" y1="15" x2="42" y2="15" stroke="#6d7379" stroke-width="0.9"/>
+            <line x1="6" y1="33" x2="42" y2="33" stroke="#6d7379" stroke-width="0.9"/>
+            <text x="14.5" y="21" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#202122">W</text>
+            <text x="27" y="20" font-family="serif" font-size="8" fill="#202122">Ω</text>
+            <text x="12" y="31" font-family="serif" font-size="8" fill="#202122">文</text>
+            <text x="25.5" y="31" font-family="serif" font-size="8" fill="#202122">Д</text>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-wordmark">WIKIPEDIA</span>
+            <span class="brand-tagline">The Free Encyclopedia</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- In-Article Live Search -->
+      <div class="header-search" id="header-search" role="search">
+        <form class="search-form" id="search-form" autocomplete="off">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="9" r="6"/>
+              <line x1="13.5" y1="13.5" x2="18" y2="18"/>
+            </svg>
+            <input type="search" class="search-input" id="search-input" placeholder="Search Arduino article…" aria-label="Search Arduino article">
+            <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search">&times;</button>
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button type="submit" class="search-submit-btn">Search</button>
+        </form>
+
+        <div class="search-dropdown" id="search-dropdown" role="region" aria-label="Search results">
+          <div class="search-dropdown-header">
+            <span id="search-match-count">0 matches</span>
+            <div class="search-nav-controls">
+              <button type="button" class="search-nav-btn" id="search-prev-btn" disabled title="Previous match">▲ Prev</button>
+              <button type="button" class="search-nav-btn" id="search-next-btn" disabled title="Next match">▼ Next</button>
+            </div>
+          </div>
+          <div id="search-results-list"></div>
+        </div>
+      </div>
+
+      <!-- Right User Controls -->
+      <div class="header-end">
+        <button type="button" class="icon-btn appearance-toggle-mobile" id="appearance-mobile-btn" aria-label="Appearance settings" title="Appearance settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <div class="header-links-desktop">
+          <button type="button" class="header-link-btn" id="btn-donate">Donate</button>
+          <button type="button" class="header-link-btn" id="btn-account">Create account</button>
+          <button type="button" class="header-link-btn" id="btn-login">Log in</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- ======================================================================
+       3-Column Vector 2022 Page Shell
+       ====================================================================== -->
+  <div class="page-shell" id="page-shell">
+
+    <!-- Left Sidebar: Sticky Table of Contents -->
+    <aside class="sidebar-left" id="toc-sidebar" aria-label="Contents">
+      <div class="sidebar-panel-header">
+        <h2 class="sidebar-panel-title">Contents</h2>
+        <button type="button" class="sidebar-hide-btn" id="toc-hide-btn">hide</button>
+      </div>
+      <nav aria-label="Table of contents">
+        <ul class="toc-list">
+          <li class="toc-item"><a class="toc-link toc-top-link active" href="#top">(Top)</a></li>
+          <li class="toc-item">
+            <a class="toc-link" href="#history"><span class="toc-num">1</span> History</a>
+            <ul class="toc-sublist">
+              <li class="toc-item"><a class="toc-link" href="#origins"><span class="toc-num">1.1</span> Origins and naming</a></li>
+              <li class="toc-item"><a class="toc-link" href="#trademark-dispute"><span class="toc-num">1.2</span> Trademark dispute</a></li>
+              <li class="toc-item"><a class="toc-link" href="#modern-era"><span class="toc-num">1.3</span> Modern era</a></li>
+            </ul>
+          </li>
+          <li class="toc-item">
+            <a class="toc-link" href="#hardware"><span class="toc-num">2</span> Hardware</a>
+            <ul class="toc-sublist">
+              <li class="toc-item"><a class="toc-link" href="#uno-pinout"><span class="toc-num">2.1</span> Uno R3 pinout inspector</a></li>
+              <li class="toc-item"><a class="toc-link" href="#official-boards"><span class="toc-num">2.2</span> Official boards</a></li>
+              <li class="toc-item"><a class="toc-link" href="#shields"><span class="toc-num">2.3</span> Shields</a></li>
+            </ul>
+          </li>
+          <li class="toc-item">
+            <a class="toc-link" href="#software"><span class="toc-num">3</span> Software</a>
+            <ul class="toc-sublist">
+              <li class="toc-item"><a class="toc-link" href="#arduino-ide"><span class="toc-num">3.1</span> Arduino IDE</a></li>
+              <li class="toc-item"><a class="toc-link" href="#sketch-example"><span class="toc-num">3.2</span> Sketch example</a></li>
+              <li class="toc-item"><a class="toc-link" href="#libraries"><span class="toc-num">3.3</span> Libraries and bootloader</a></li>
+            </ul>
+          </li>
+          <li class="toc-item"><a class="toc-link" href="#applications"><span class="toc-num">4</span> Applications</a></li>
+          <li class="toc-item"><a class="toc-link" href="#licensing"><span class="toc-num">5</span> Licensing &amp; trademark</a></li>
+          <li class="toc-item"><a class="toc-link" href="#see-also"><span class="toc-num">6</span> See also</a></li>
+          <li class="toc-item"><a class="toc-link" href="#references"><span class="toc-num">7</span> References</a></li>
+          <li class="toc-item"><a class="toc-link" href="#external-links"><span class="toc-num">8</span> External links</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Center Main Article Column -->
+    <main class="article-column" id="main-content">
+      <div class="article-title-row">
+        <div class="title-left">
+          <button type="button" class="toc-restore-btn" id="toc-restore-btn" aria-label="Show table of contents">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <rect x="2" y="4" width="16" height="2" rx="1"/>
+              <rect x="2" y="9" width="16" height="2" rx="1"/>
+              <rect x="2" y="14" width="16" height="2" rx="1"/>
+            </svg>
+            Contents
+          </button>
+          <h1 class="article-title">Arduino</h1>
+        </div>
+        <button type="button" class="lang-btn" id="lang-btn" title="Language options">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M9 2a1 1 0 0 0-1 1v1H4a1 1 0 1 0 0 2h8.1A10 10 0 0 1 9 11.4 10.5 10.5 0 0 1 6.7 8a1 1 0 1 0-1.9.6A12.4 12.4 0 0 0 7.6 13a11.7 11.7 0 0 1-3.9 2.2 1 1 0 0 0 .6 1.9 13.7 13.7 0 0 0 4.7-2.7 13.2 13.2 0 0 0 3.7 2.2l-.7 1.8a1 1 0 1 0 1.9.7l.7-1.9h2.8l.7 1.9a1 1 0 1 0 1.9-.7l-3.6-9.5a1 1 0 0 0-1.9 0l-1.5 4a11 11 0 0 1-2.6-1.6 12.3 12.3 0 0 0 3.6-5.3H14a1 1 0 1 0 0-2h-4V3a1 1 0 0 0-1-1zm6.9 10.3 1.2 3.1h-2.4l1.2-3.1z"/>
+          </svg>
+          68 languages
+        </button>
+      </div>
+
+      <!-- Article Toolbar Tabs -->
+      <div class="wiki-toolbar" role="navigation" aria-label="Article tools">
+        <div class="tab-group">
+          <button type="button" class="wiki-tab active" aria-current="page">Article</button>
+          <button type="button" class="wiki-tab" id="tab-talk">Talk</button>
+        </div>
+        <div class="tab-group">
+          <button type="button" class="wiki-tab active">Read</button>
+          <button type="button" class="wiki-tab" id="tab-edit">Edit</button>
+          <button type="button" class="wiki-tab" id="tab-history">View history</button>
+          <div class="tools-wrap">
+            <button type="button" class="tools-btn" id="tools-btn" aria-haspopup="true" aria-expanded="false">
+              Tools <span aria-hidden="true">▾</span>
+            </button>
+            <div class="tools-menu" id="tools-menu" role="menu">
+              <div class="tools-menu-heading">Actions</div>
+              <button type="button" id="tool-copy-link" role="menuitem">Copy page link</button>
+              <button type="button" id="tool-expand-all" role="menuitem">Expand all sections</button>
+              <button type="button" id="tool-toggle-appearance" role="menuitem">Toggle appearance panel</button>
+              <button type="button" id="tool-print" role="menuitem">Print / Export PDF</button>
+              <div class="tools-menu-heading">Page info</div>
+              <button type="button" role="menuitem" disabled style="opacity:0.75; cursor:default;">
+                <span>Article size</span>
+                <span id="tool-word-count">—</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="site-sub">From Wikipedia, the free encyclopedia</p>
+      <p class="hatnote">For other uses, see <a href="#see-also">Arduino (disambiguation)</a>.</p>
+
+      <!-- Main Article Content -->
+      <article class="wiki-body" id="wiki-body">
+        <div class="lead-container clearfix">
+          <!-- Right Floating Infobox -->
+          <aside class="infobox" aria-label="Arduino infobox">
+            <table class="infobox-table">
+              <thead>
+                <tr>
+                  <th colspan="2" class="infobox-title">Arduino</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="2" class="infobox-logo-cell">
+                    <!-- Clean Arduino Infinity Logo SVG -->
+                    <svg viewBox="0 0 216 62" width="188" aria-label="Arduino logo" role="img" style="margin:0 auto;">
+                      <path d="M22,12 C11.5,12 5,19 5,27 C5,35 11.5,42 22,42 C29.5,42 34.5,36 39,27 C43.5,18 48.5,12 56,12 C66.5,12 73,19 73,27 C73,35 66.5,42 56,42 C48.5,42 43.5,36 39,27 C34.5,18 29.5,12 22,12 Z" fill="none" stroke="#00979d" stroke-width="6" stroke-linejoin="round"/>
+                      <line x1="15.5" y1="27" x2="26.5" y2="27" stroke="#00979d" stroke-width="3.2" stroke-linecap="round"/>
+                      <line x1="51.5" y1="27" x2="62.5" y2="27" stroke="#00979d" stroke-width="3.2" stroke-linecap="round"/>
+                      <line x1="57" y1="21.5" x2="57" y2="32.5" stroke="#00979d" stroke-width="3.2" stroke-linecap="round"/>
+                      <text x="84" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="1.5" fill="#00979d">ARDUINO</text>
+                      <text x="111" y="51" font-family="'Segoe UI', Arial, sans-serif" font-size="8.2" letter-spacing="1.3" fill="var(--text-muted)">OPEN-SOURCE HARDWARE</text>
+                    </svg>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="infobox-photo-cell">
+                    <button type="button" class="infobox-photo-btn" data-lightbox data-caption="Vector diagram of the Arduino Uno R3 development board showing the ATmega328P microcontroller, USB Type-B port, DC barrel jack, and labeled digital/analog headers.">
+                      <!-- Detailed Editorial SVG of Arduino Uno R3 -->
+                      <svg viewBox="0 0 360 250" role="img" aria-label="Arduino Uno R3 board illustration">
+                        <defs>
+                          <linearGradient id="pcbTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0b8d94"/>
+                            <stop offset="100%" stop-color="#006066"/>
+                          </linearGradient>
+                          <linearGradient id="metalPort" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e3e7ea"/>
+                            <stop offset="50%" stop-color="#b8c0c6"/>
+                            <stop offset="100%" stop-color="#7e888f"/>
+                          </linearGradient>
+                          <filter id="softShadow" x="-8%" y="-8%" width="120%" height="120%">
+                            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.22"/>
+                          </filter>
+                        </defs>
+                        <rect width="360" height="250" fill="#f7f9fa"/>
+                        <g filter="url(#softShadow)">
+                          <!-- PCB shape with classic Uno notched right edge -->
+                          <path d="M38,24 L302,24 L302,38 L322,56 L322,190 L306,204 L306,222 L38,222 Z" fill="url(#pcbTeal)" stroke="#004d52" stroke-width="1.5"/>
+                        </g>
+                        <!-- Mounting holes -->
+                        <g fill="#f7f9fa" stroke="#d9c080" stroke-width="2.5">
+                          <circle cx="52" cy="38" r="6"/>
+                          <circle cx="55" cy="208" r="6"/>
+                          <circle cx="290" cy="48" r="6"/>
+                          <circle cx="290" cy="196" r="6"/>
+                        </g>
+                        <!-- Subtle PCB traces -->
+                        <g stroke="#29b1b8" stroke-width="1" fill="none" opacity="0.5">
+                          <path d="M120,44 L120,86 L150,116"/>
+                          <path d="M135,44 L135,78 L165,108"/>
+                          <path d="M195,44 L195,120"/>
+                          <path d="M210,44 L210,130 L240,160"/>
+                          <path d="M160,202 L160,168"/>
+                          <path d="M180,202 L180,168"/>
+                          <path d="M215,202 L215,168"/>
+                          <path d="M250,202 L250,175 L235,160"/>
+                        </g>
+                        <!-- Digital Header (Top) -->
+                        <rect x="86" y="29" width="108" height="16" rx="1" fill="#1d2226"/>
+                        <rect x="200" y="29" width="78" height="16" rx="1" fill="#1d2226"/>
+                        <g fill="#6b7278">
+                          <rect x="92" y="34" width="5" height="5"/><rect x="102" y="34" width="5" height="5"/><rect x="112" y="34" width="5" height="5"/><rect x="122" y="34" width="5" height="5"/>
+                          <rect x="132" y="34" width="5" height="5"/><rect x="142" y="34" width="5" height="5"/><rect x="152" y="34" width="5" height="5"/><rect x="162" y="34" width="5" height="5"/>
+                          <rect x="172" y="34" width="5" height="5"/><rect x="182" y="34" width="5" height="5"/>
+                          <rect x="206" y="34" width="5" height="5"/><rect x="216" y="34" width="5" height="5"/><rect x="226" y="34" width="5" height="5"/><rect x="236" y="34" width="5" height="5"/>
+                          <rect x="246" y="34" width="5" height="5"/><rect x="256" y="34" width="5" height="5"/><rect x="266" y="34" width="5" height="5"/>
+                        </g>
+                        <text x="140" y="56" font-family="monospace" font-size="7" fill="#fff" text-anchor="middle" opacity="0.9">DIGITAL (PWM ~)</text>
+                        <!-- Power & Analog Header (Bottom) -->
+                        <rect x="122" y="200" width="78" height="16" rx="1" fill="#1d2226"/>
+                        <rect x="212" y="200" width="60" height="16" rx="1" fill="#1d2226"/>
+                        <g fill="#6b7278">
+                          <rect x="128" y="205" width="5" height="5"/><rect x="138" y="205" width="5" height="5"/><rect x="148" y="205" width="5" height="5"/><rect x="158" y="205" width="5" height="5"/>
+                          <rect x="168" y="205" width="5" height="5"/><rect x="178" y="205" width="5" height="5"/><rect x="188" y="205" width="5" height="5"/>
+                          <rect x="218" y="205" width="5" height="5"/><rect x="228" y="205" width="5" height="5"/><rect x="238" y="205" width="5" height="5"/><rect x="248" y="205" width="5" height="5"/>
+                          <rect x="258" y="205" width="5" height="5"/>
+                        </g>
+                        <text x="161" y="196" font-family="monospace" font-size="6.8" fill="#fff" text-anchor="middle" opacity="0.9">POWER</text>
+                        <text x="242" y="196" font-family="monospace" font-size="6.8" fill="#fff" text-anchor="middle" opacity="0.9">ANALOG IN</text>
+                        <!-- USB Type-B Port -->
+                        <rect x="22" y="54" width="54" height="44" rx="2" fill="url(#metalPort)" stroke="#5c666d" stroke-width="1.2"/>
+                        <rect x="22" y="61" width="12" height="30" fill="#8f98a0"/>
+                        <!-- DC Barrel Jack -->
+                        <rect x="24" y="152" width="56" height="38" rx="2" fill="#22262a" stroke="#111" stroke-width="1"/>
+                        <rect x="52" y="158" width="22" height="26" fill="#2f353b"/>
+                        <!-- Reset button -->
+                        <rect x="61" y="31" width="16" height="16" rx="2" fill="#d6dbdf" stroke="#5b6369"/>
+                        <circle cx="69" cy="39" r="5" fill="#e04f3e"/>
+                        <!-- Crystal Oscillator & Capacitors -->
+                        <rect x="98" y="128" width="26" height="12" rx="6" fill="url(#metalPort)" stroke="#687279"/>
+                        <circle cx="96" cy="170" r="8" fill="url(#metalPort)" stroke="#5c666d"/>
+                        <circle cx="116" cy="170" r="8" fill="url(#metalPort)" stroke="#5c666d"/>
+                        <rect x="90" y="148" width="14" height="10" fill="#23282d"/>
+                        <!-- ATmega16U2 -->
+                        <rect x="94" y="76" width="22" height="22" rx="1" fill="#22262a" stroke="#0f1113"/>
+                        <!-- Status LEDs -->
+                        <circle cx="144" cy="84" r="3" fill="#ffaa00"/>
+                        <text x="150" y="86.5" font-family="monospace" font-size="6" fill="#fff">L</text>
+                        <circle cx="144" cy="96" r="3" fill="#f5b82e" opacity="0.7"/>
+                        <text x="150" y="98.5" font-family="monospace" font-size="6" fill="#fff">TX</text>
+                        <circle cx="144" cy="108" r="3" fill="#f5b82e" opacity="0.7"/>
+                        <text x="150" y="110.5" font-family="monospace" font-size="6" fill="#fff">RX</text>
+                        <circle cx="242" cy="84" r="3" fill="#32d255"/>
+                        <text x="249" y="86.5" font-family="monospace" font-size="6" fill="#fff">ON</text>
+                        <!-- Silkscreen Logo -->
+                        <text x="180" y="95" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" letter-spacing="1">UNO</text>
+                        <text x="180" y="106" font-family="'Segoe UI', Arial, sans-serif" font-size="7" fill="#d9f3f4" letter-spacing="0.8">ARDUINO</text>
+                        <circle cx="222" cy="92" r="5" fill="none" stroke="#fff" stroke-width="1.6"/>
+                        <circle cx="231" cy="92" r="5" fill="none" stroke="#fff" stroke-width="1.6"/>
+                        <!-- ATmega328P DIP IC -->
+                        <rect x="136" y="132" width="136" height="36" rx="2" fill="#1b1f23" stroke="#394047" stroke-width="1"/>
+                        <g fill="#c9d0d6">
+                          <rect x="142" y="128" width="4" height="5"/><rect x="151" y="128" width="4" height="5"/><rect x="160" y="128" width="4" height="5"/><rect x="169" y="128" width="4" height="5"/>
+                          <rect x="178" y="128" width="4" height="5"/><rect x="187" y="128" width="4" height="5"/><rect x="196" y="128" width="4" height="5"/><rect x="205" y="128" width="4" height="5"/>
+                          <rect x="214" y="128" width="4" height="5"/><rect x="223" y="128" width="4" height="5"/><rect x="232" y="128" width="4" height="5"/><rect x="241" y="128" width="4" height="5"/>
+                          <rect x="250" y="128" width="4" height="5"/><rect x="259" y="128" width="4" height="5"/>
+                          <rect x="142" y="167" width="4" height="5"/><rect x="151" y="167" width="4" height="5"/><rect x="160" y="167" width="4" height="5"/><rect x="169" y="167" width="4" height="5"/>
+                          <rect x="178" y="167" width="4" height="5"/><rect x="187" y="167" width="4" height="5"/><rect x="196" y="167" width="4" height="5"/><rect x="205" y="167" width="4" height="5"/>
+                          <rect x="214" y="167" width="4" height="5"/><rect x="223" y="167" width="4" height="5"/><rect x="232" y="167" width="4" height="5"/><rect x="241" y="167" width="4" height="5"/>
+                          <rect x="250" y="167" width="4" height="5"/><rect x="259" y="167" width="4" height="5"/>
+                        </g>
+                        <text x="204" y="153" font-family="monospace" font-size="9" fill="#cfd6dc" text-anchor="middle">ATMEGA328P-PU</text>
+                        <!-- ICSP 6-pin Header -->
+                        <g fill="#22262a" stroke="#454d54">
+                          <rect x="288" y="128" width="22" height="32" rx="1"/>
+                        </g>
+                        <g fill="#f0c869">
+                          <circle cx="294" cy="135" r="2.2"/><circle cx="304" cy="135" r="2.2"/>
+                          <circle cx="294" cy="144" r="2.2"/><circle cx="304" cy="144" r="2.2"/>
+                          <circle cx="294" cy="153" r="2.2"/><circle cx="304" cy="153" r="2.2"/>
+                        </g>
+                        <text x="299" y="122" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">ICSP</text>
+                      </svg>
+                    </button>
+                    <div class="infobox-caption">Arduino Uno R3 with ATmega328P microcontroller and USB Type-B interface (click to enlarge)</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th colspan="2" class="infobox-subheader">General information</th>
+                </tr>
+                <tr>
+                  <th scope="row">Developer</th>
+                  <td>Arduino SA</td>
+                </tr>
+                <tr>
+                  <th scope="row">Founders</th>
+                  <td>
+                    <ul class="infobox-list">
+                      <li>Massimo Banzi</li>
+                      <li>David Cuartielles</li>
+                      <li>Tom Igoe</li>
+                      <li>Gianluca Martino</li>
+                      <li>David Mellis</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Type</th>
+                  <td>Single-board microcontroller</td>
+                </tr>
+                <tr>
+                  <th scope="row">Release date</th>
+                  <td>2005 (21 years ago)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Origin</th>
+                  <td>Ivrea, Italy</td>
+                </tr>
+                <tr>
+                  <th scope="row">Operating system</th>
+                  <td>None (bare-metal firmware); IDE runs on Windows, macOS, Linux</td>
+                </tr>
+                <tr>
+                  <th scope="row">CPU / MCU</th>
+                  <td>Microchip AVR, ARM Cortex-M, Renesas RA4M1, ESP32-S3 (varies by board)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory</th>
+                  <td>2 KB–1 MB+ SRAM; 32 KB–16 MB Flash (model dependent)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Hardware license</th>
+                  <td>CC BY-SA 2.5 / 3.0</td>
+                </tr>
+                <tr>
+                  <th scope="row">Software license</th>
+                  <td>GNU LGPL / GPL</td>
+                </tr>
+                <tr>
+                  <th scope="row">Website</th>
+                  <td><a href="https://www.arduino.cc/" target="_blank" rel="noopener noreferrer">arduino.cc</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+
+          <!-- Lead Paragraphs -->
+          <p>
+            <strong>Arduino</strong> (<span style="font-size:0.92em; color:var(--text-muted);">/ɑːrˈdwiːnoʊ/</span>) is an Italian open-source hardware and software company, project, and global user community that designs and manufactures single-board microcontrollers and microcontroller kits for building digital devices and interactive objects.<sup class="cite-ref"><a href="#ref-1" id="cite-1">[1]</a></sup> Its hardware products are licensed under a Creative Commons Attribution-ShareAlike (CC BY-SA) license, while its software is released under the GNU Lesser General Public License (LGPL) or GNU General Public License (GPL), permitting anyone to manufacture compatible boards and distribute derived software.<sup class="cite-ref"><a href="#ref-2" id="cite-2">[2]</a></sup>
+          </p>
+          <p>
+            Arduino board designs use a variety of microprocessors and controllers, ranging from classic 8-bit Microchip AVR devices such as the ATmega328P to modern 32-bit Arm Cortex-M and Renesas RA4M1 microcontrollers with integrated Wi-Fi and Bluetooth modules.<sup class="cite-ref"><a href="#ref-3" id="cite-3">[3]</a></sup> The boards are equipped with sets of digital and analog input/output (I/O) pins that can be interfaced with various expansion boards (termed <em>shields</em>), breadboards, sensors, motors, and communication circuits.
+          </p>
+          <p>
+            Programs—called <em>sketches</em>—are written in a simplified C and C++ dialect using the Arduino API and uploaded over a serial connection, commonly via USB.<sup class="cite-ref"><a href="#ref-4" id="cite-4">[4]</a></sup> Originally created in 2005 as a low-cost prototyping tool for design students in Ivrea, Italy, Arduino rapidly grew into a foundational platform for STEM education, the maker movement, robotics, rapid industrial prototyping, and the Internet of Things (IoT).<sup class="cite-ref"><a href="#ref-1" id="cite-1b">[1]</a></sup><sup class="cite-ref"><a href="#ref-5" id="cite-5">[5]</a></sup>
+          </p>
+        </div>
+
+        <!-- ================================================================
+             Section 1: History
+             ================================================================ -->
+        <section class="wiki-section" id="history">
+          <div class="wiki-section-heading">
+            <h2>History</h2>
+            <div class="section-actions">
+              <button type="button" class="section-edit-link" data-section="History">[edit]</button>
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content clearfix">
+            <figure class="wiki-figure">
+              <button type="button" class="figure-img-btn" data-lightbox data-caption="Timeline highlighting major milestones in Arduino history from the Wiring thesis (2003) through the Uno R4 WiFi and IDE 2.x era.">
+                <svg viewBox="0 0 280 185" role="img" aria-label="Arduino historical timeline diagram">
+                  <rect width="280" height="185" fill="#f8f9fa"/>
+                  <text x="140" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#202122">Arduino Milestone Timeline</text>
+                  <line x1="42" y1="36" x2="42" y2="168" stroke="#008184" stroke-width="3" stroke-linecap="round"/>
+                  <g font-family="sans-serif">
+                    <circle cx="42" cy="42" r="5" fill="#00979d" stroke="#fff" stroke-width="1.5"/>
+                    <text x="56" y="40" font-size="9.5" font-weight="700" fill="#006066">2003–2004</text>
+                    <text x="56" y="51" font-size="8.2" fill="#3a3f44">Wiring thesis created by H. Barragán</text>
+
+                    <circle cx="42" cy="70" r="5" fill="#00979d" stroke="#fff" stroke-width="1.5"/>
+                    <text x="56" y="68" font-size="9.5" font-weight="700" fill="#006066">2005</text>
+                    <text x="56" y="79" font-size="8.2" fill="#3a3f44">First Arduino board launched in Ivrea</text>
+
+                    <circle cx="42" cy="98" r="5" fill="#00979d" stroke="#fff" stroke-width="1.5"/>
+                    <text x="56" y="96" font-size="9.5" font-weight="700" fill="#006066">2010–2011</text>
+                    <text x="56" y="107" font-size="8.2" fill="#3a3f44">Arduino Uno &amp; Uno R3 introduced</text>
+
+                    <circle cx="42" cy="126" r="5" fill="#00979d" stroke="#fff" stroke-width="1.5"/>
+                    <text x="56" y="124" font-size="9.5" font-weight="700" fill="#006066">2016</text>
+                    <text x="56" y="135" font-size="8.2" fill="#3a3f44">Arduino LLC &amp; SRL settle dispute</text>
+
+                    <circle cx="42" cy="154" r="5" fill="#00979d" stroke="#fff" stroke-width="1.5"/>
+                    <text x="56" y="152" font-size="9.5" font-weight="700" fill="#006066">2022–2023</text>
+                    <text x="56" y="163" font-size="8.2" fill="#3a3f44">Arduino IDE 2.0 &amp; Uno R4 WiFi</text>
+                  </g>
+                </svg>
+              </button>
+              <figcaption>
+                <span>Major milestones in the development of the Arduino platform from 2003 to the modern 32-bit era.</span>
+                <span class="zoom-indicator" aria-hidden="true">⤢</span>
+              </figcaption>
+            </figure>
+
+            <h3 id="origins">Origins and naming</h3>
+            <p>
+              The Arduino project originated in 2005 as a tool for students at the <em>Interaction Design Institute Ivrea</em> (IDII) in Ivrea, Italy.<sup class="cite-ref"><a href="#ref-1" id="cite-1c">[1]</a></sup> At the time, students frequently used the BASIC Stamp microcontroller, which cost roughly \$50–\$100—expensive for many learners. Inspired by Hernando Barragán's 2003 master's thesis project <em>Wiring</em> (which itself built upon the Processing environment created by Casey Reas and Ben Fry), Massimo Banzi, David Cuartielles, Tom Igoe, Gianluca Martino, and David Mellis set out to design a lighter, less expensive, and fully open-source hardware board.<sup class="cite-ref"><a href="#ref-2" id="cite-2b">[2]</a></sup><sup class="cite-ref"><a href="#ref-6" id="cite-6">[6]</a></sup>
+            </p>
+            <p>
+              The name <em>Arduino</em> came from a bar in Ivrea where several of the project's founders met regularly. The bar itself was named after Arduin of Ivrea, who was the margrave of the March of Ivrea and King of Italy from 1002 to 1014.<sup class="cite-ref"><a href="#ref-6" id="cite-6b">[6]</a></sup>
+            </p>
+
+            <h3 id="trademark-dispute">Trademark dispute (2014–2016)</h3>
+            <p>
+              Following years of rapid global growth, a corporate disagreement arose between the project's original founders in late 2014. Gianluca Martino's Italian manufacturing firm, Smart Projects (renamed <em>Arduino S.r.l.</em>), registered the Arduino trademark in Italy and began shipping boards under the <code>arduino.org</code> domain, while the remaining founders operated under <em>Arduino LLC</em> and <code>arduino.cc</code>, temporarily branding European boards as <em>Genuino</em>.<sup class="cite-ref"><a href="#ref-7" id="cite-7">[7]</a></sup>
+            </p>
+            <p>
+              On October 1, 2016, both parties announced a settlement that reunited the hardware manufacturing and software development efforts under a unified <strong>Arduino Holding</strong> structure and restored the Arduino brand globally.<sup class="cite-ref"><a href="#ref-7" id="cite-7b">[7]</a></sup>
+            </p>
+
+            <h3 id="modern-era">Modern era</h3>
+            <p>
+              Since reunification, Arduino has organized its ecosystem around three primary pillars: <strong>Maker</strong> (entry-level boards such as the Uno and Nano families), <strong>Education</strong> (classroom kits and curricula), and <strong>PRO</strong> (industrial controllers and edge-AI platforms such as the Portenta and Nicla lines).<sup class="cite-ref"><a href="#ref-8" id="cite-8">[8]</a></sup> In June 2023, the company launched the <em>Arduino Uno R4</em> family, upgrading the flagship form factor from 8-bit AVR silicon to a 32-bit Renesas RA4M1 processor, while the WiFi variant paired it with an ESP32-S3 co-processor and an onboard 12×8 LED matrix.<sup class="cite-ref"><a href="#ref-3" id="cite-3b">[3]</a></sup><sup class="cite-ref"><a href="#ref-9" id="cite-9">[9]</a></sup>
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 2: Hardware
+             ================================================================ -->
+        <section class="wiki-section" id="hardware">
+          <div class="wiki-section-heading">
+            <h2>Hardware</h2>
+            <div class="section-actions">
+              <button type="button" class="section-edit-link" data-section="Hardware">[edit]</button>
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content">
+            <p>
+              Arduino hardware is open-source: the original reference designs (schematics, PCB layout files, and bill of materials) are published online so educators, hobbyists, and engineers can study, modify, or build their own equivalents.<sup class="cite-ref"><a href="#ref-2" id="cite-2c">[2]</a></sup> Most official boards include a microcontroller, a linear voltage regulator, a crystal oscillator or ceramic resonator, a USB-to-serial bridge (or native USB support), reset circuitry, and standardized 0.1-inch (2.54 mm) female pin headers.
+            </p>
+
+            <!-- Interactive Arduino Uno R3 Pinout Inspector -->
+            <div id="uno-pinout">
+              <h3>Uno R3 pinout inspector</h3>
+              <p>
+                Select a pin category below or click any highlighted component on the diagram to inspect its electrical specifications and typical role.
+              </p>
+
+              <div class="interactive-card" role="region" aria-label="Interactive Arduino Uno R3 pinout inspector">
+                <div class="interactive-card-header">
+                  <div class="interactive-card-title">
+                    Arduino Uno R3 Anatomy
+                    <span class="badge-interactive">Interactive</span>
+                  </div>
+                  <div class="filter-pills" role="group" aria-label="Filter pin categories">
+                    <button type="button" class="pill-btn pin-filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="pill-btn pin-filter-btn" data-filter="digital">Digital</button>
+                    <button type="button" class="pill-btn pin-filter-btn" data-filter="pwm">PWM</button>
+                    <button type="button" class="pill-btn pin-filter-btn" data-filter="analog">Analog</button>
+                    <button type="button" class="pill-btn pin-filter-btn" data-filter="power">Power</button>
+                    <button type="button" class="pill-btn pin-filter-btn" data-filter="comm">Comm</button>
+                  </div>
+                </div>
+
+                <div class="pinout-body">
+                  <div class="pinout-svg-wrap">
+                    <svg class="pinout-svg" viewBox="0 0 560 320" role="img" aria-label="Clickable Arduino Uno R3 pinout diagram">
+                      <!-- Board Base -->
+                      <path d="M72,42 L488,42 L488,68 L516,94 L516,248 L494,268 L494,284 L72,284 Z" fill="#007e84" stroke="#005054" stroke-width="2"/>
+                      <!-- Mounting holes -->
+                      <g fill="var(--bg-page)" stroke="#d9c080" stroke-width="3">
+                        <circle cx="94" cy="64" r="8"/>
+                        <circle cx="98" cy="262" r="8"/>
+                        <circle cx="470" cy="78" r="8"/>
+                        <circle cx="470" cy="248" r="8"/>
+                      </g>
+                      <!-- Silkscreen title -->
+                      <text x="275" y="138" font-family="sans-serif" font-size="22" font-weight="700" fill="#ffffff" opacity="0.92">UNO R3</text>
+                      <text x="275" y="154" font-family="monospace" font-size="10" fill="#d9f5f6">ATmega328P · 5 V · 16 MHz</text>
+
+                      <!-- Reset Button -->
+                      <g class="pin-node" data-pin="reset" data-category="power" tabindex="0" role="button" aria-label="Reset button and pin">
+                        <rect x="108" y="52" width="32" height="32" rx="4" fill="#d6dbdf" stroke="#333" stroke-width="1.5"/>
+                        <circle cx="124" cy="68" r="9" fill="#d9453a"/>
+                        <text x="124" y="99" text-anchor="middle" font-family="monospace" font-size="9" fill="#fff">RESET</text>
+                      </g>
+
+                      <!-- USB Type-B -->
+                      <g class="pin-node" data-pin="usb" data-category="comm power" tabindex="0" role="button" aria-label="USB Type-B port">
+                        <rect x="44" y="96" width="84" height="68" rx="3" fill="#c7ced3" stroke="#5b6369" stroke-width="2"/>
+                        <text x="86" y="134" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#202122">USB-B</text>
+                      </g>
+
+                      <!-- DC Barrel Jack -->
+                      <g class="pin-node" data-pin="barrel" data-category="power" tabindex="0" role="button" aria-label="DC Barrel Jack">
+                        <rect x="48" y="204" width="86" height="54" rx="3" fill="#22262a" stroke="#454d54" stroke-width="2"/>
+                        <text x="91" y="235" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#fff">7–12V DC</text>
+                      </g>
+
+                      <!-- I2C / AREF Header -->
+                      <g class="pin-node" data-pin="i2c" data-category="comm analog" tabindex="0" role="button" aria-label="I2C SDA SCL and AREF header">
+                        <rect x="156" y="48" width="52" height="24" rx="2" fill="#6d28d9" stroke="#fff" stroke-width="1"/>
+                        <text x="182" y="64" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fff">SDA/SCL</text>
+                      </g>
+
+                      <!-- Built-in LED & Pin 13 -->
+                      <g class="pin-node" data-pin="d13_led" data-category="digital comm" tabindex="0" role="button" aria-label="Pin 13 and built-in LED">
+                        <rect x="216" y="48" width="44" height="24" rx="2" fill="#2b7a78" stroke="#fff" stroke-width="1"/>
+                        <text x="238" y="64" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fff">D13 L</text>
+                        <circle cx="212" cy="112" r="7" fill="#ffae00" stroke="#fff" stroke-width="1.5"/>
+                        <text x="224" y="115" font-family="monospace" font-size="8.5" fill="#fff">LED</text>
+                      </g>
+
+                      <!-- SPI Bus -->
+                      <g class="pin-node" data-pin="spi" data-category="comm digital pwm" tabindex="0" role="button" aria-label="SPI bus pins D10 to D13">
+                        <rect x="266" y="48" width="70" height="24" rx="2" fill="#6d28d9" stroke="#fff" stroke-width="1"/>
+                        <text x="301" y="64" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fff">D10–12 SPI</text>
+                      </g>
+
+                      <!-- PWM Group -->
+                      <g class="pin-node" data-pin="pwm" data-category="pwm digital" tabindex="0" role="button" aria-label="PWM pins 3, 5, 6, 9, 10, 11">
+                        <rect x="342" y="48" width="60" height="24" rx="2" fill="#d97706" stroke="#fff" stroke-width="1"/>
+                        <text x="372" y="64" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fff">PWM ~</text>
+                      </g>
+
+                      <!-- Digital D2, D4, D7, D8 -->
+                      <g class="pin-node" data-pin="d2_d4" data-category="digital" tabindex="0" role="button" aria-label="General digital pins D2, D4, D7, D8">
+                        <rect x="408" y="48" width="44" height="24" rx="2" fill="#2b7a78" stroke="#fff" stroke-width="1"/>
+                        <text x="430" y="64" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#fff">D2–D8</text>
+                      </g>
+
+                      <!-- RX / TX D0-D1 -->
+                      <g class="pin-node" data-pin="d0_d1" data-category="comm digital" tabindex="0" role="button" aria-label="UART RX TX pins D0 and D1">
+                        <rect x="456" y="48" width="42" height="24" rx="2" fill="#6d28d9" stroke="#fff" stroke-width="1"/>
+                        <text x="477" y="64" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#fff">RX/TX</text>
+                      </g>
+
+                      <!-- ATmega328P Chip -->
+                      <g class="pin-node" data-pin="mcu" data-category="comm digital analog pwm" tabindex="0" role="button" aria-label="ATmega328P Microcontroller">
+                        <rect x="218" y="176" width="212" height="50" rx="3" fill="#1c2024" stroke="#545c63" stroke-width="2"/>
+                        <text x="324" y="206" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#e5e9ed">ATmega328P (DIP-28)</text>
+                      </g>
+
+                      <!-- Power Header -->
+                      <g class="pin-node" data-pin="power_header" data-category="power" tabindex="0" role="button" aria-label="Power header: 3.3V, 5V, GND, VIN">
+                        <rect x="190" y="252" width="136" height="24" rx="2" fill="#c0392b" stroke="#fff" stroke-width="1"/>
+                        <text x="258" y="268" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#fff">3.3V · 5V · GND · VIN</text>
+                      </g>
+
+                      <!-- Analog Header -->
+                      <g class="pin-node" data-pin="analog" data-category="analog digital comm" tabindex="0" role="button" aria-label="Analog input pins A0 through A5">
+                        <rect x="342" y="252" width="112" height="24" rx="2" fill="#2563eb" stroke="#fff" stroke-width="1"/>
+                        <text x="398" y="268" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#fff">ANALOG A0–A5</text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div class="pin-detail-panel" aria-live="polite">
+                    <div class="pin-detail-name">
+                      <span id="pin-detail-name">Pin 13 &amp; Built-in LED (L)</span>
+                    </div>
+                    <div style="margin-bottom:8px;">
+                      <span class="pin-type-tag tag-digital" id="pin-detail-tag">LED / Digital</span>
+                    </div>
+                    <p class="pin-detail-desc" id="pin-detail-desc"></p>
+                    <dl class="pin-specs-grid">
+                      <dt>Voltage / Logic</dt>
+                      <dd id="pin-detail-voltage"></dd>
+                      <dt>Current / Clock</dt>
+                      <dd id="pin-detail-current"></dd>
+                      <dt>Notes</dt>
+                      <dd id="pin-detail-notes"></dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sortable & Filterable Boards Comparison Table -->
+            <div id="official-boards">
+              <h3>Official boards</h3>
+              <p>
+                Arduino manufactures dozens of official boards tailored to different form factors, voltages, processing speeds, and wireless capabilities.<sup class="cite-ref"><a href="#ref-3" id="cite-3c">[3]</a></sup><sup class="cite-ref"><a href="#ref-9" id="cite-9b">[9]</a></sup> The table below compares notable representative models.
+              </p>
+
+              <div class="table-controls">
+                <div class="filter-pills" role="group" aria-label="Filter boards by architecture">
+                  <button type="button" class="pill-btn board-arch-btn active" data-arch="all">All</button>
+                  <button type="button" class="pill-btn board-arch-btn" data-arch="AVR">AVR (8-bit)</button>
+                  <button type="button" class="pill-btn board-arch-btn" data-arch="ARM">ARM / Renesas (32-bit)</button>
+                </div>
+                <input type="search" class="table-search" id="boards-filter-input" placeholder="Filter boards or MCUs…" aria-label="Filter official Arduino boards">
+              </div>
+
+              <div class="table-scroll">
+                <table class="wikitable" id="boards-table">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-sort="text">Board <span class="sort-indicator">↕</span></th>
+                      <th class="sortable" data-sort="text">Microcontroller <span class="sort-indicator">↕</span></th>
+                      <th class="sortable" data-sort="num">Clock (MHz) <span class="sort-indicator">↕</span></th>
+                      <th class="sortable" data-sort="num">Flash (KB) <span class="sort-indicator">↕</span></th>
+                      <th class="sortable" data-sort="num">SRAM (KB) <span class="sort-indicator">↕</span></th>
+                      <th class="sortable" data-sort="num">Logic (V) <span class="sort-indicator">↕</span></th>
+                      <th class="sortable" data-sort="num">Released <span class="sort-indicator">↕</span></th>
+                      <th>Key features</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-arch="AVR">
+                      <td><strong>Uno R3</strong></td>
+                      <td>ATmega328P</td>
+                      <td data-val="16">16</td>
+                      <td data-val="32">32</td>
+                      <td data-val="2">2</td>
+                      <td data-val="5">5</td>
+                      <td data-val="2011">2011</td>
+                      <td>14 digital (6 PWM), 6 analog, USB-B, DIP socket</td>
+                    </tr>
+                    <tr data-arch="ARM">
+                      <td><strong>Uno R4 WiFi</strong></td>
+                      <td>Renesas RA4M1 + ESP32-S3</td>
+                      <td data-val="48">48</td>
+                      <td data-val="256">256</td>
+                      <td data-val="32">32</td>
+                      <td data-val="5">5</td>
+                      <td data-val="2023">2023</td>
+                      <td>Wi-Fi/BLE, 12×8 LED matrix, USB-C, Qwiic</td>
+                    </tr>
+                    <tr data-arch="ARM">
+                      <td><strong>Uno R4 Minima</strong></td>
+                      <td>Renesas RA4M1</td>
+                      <td data-val="48">48</td>
+                      <td data-val="256">256</td>
+                      <td data-val="32">32</td>
+                      <td data-val="5">5</td>
+                      <td data-val="2023">2023</td>
+                      <td>USB-C, 12-bit DAC, CAN bus, HID support</td>
+                    </tr>
+                    <tr data-arch="AVR">
+                      <td><strong>Nano</strong></td>
+                      <td>ATmega328P</td>
+                      <td data-val="16">16</td>
+                      <td data-val="32">32</td>
+                      <td data-val="2">2</td>
+                      <td data-val="5">5</td>
+                      <td data-val="2008">2008</td>
+                      <td>Breadboard-friendly compact footprint, Mini-USB</td>
+                    </tr>
+                    <tr data-arch="AVR">
+                      <td><strong>Mega 2560 Rev3</strong></td>
+                      <td>ATmega2560</td>
+                      <td data-val="16">16</td>
+                      <td data-val="256">256</td>
+                      <td data-val="8">8</td>
+                      <td data-val="5">5</td>
+                      <td data-val="2010">2010</td>
+                      <td>54 digital (15 PWM), 16 analog, 4 UARTs</td>
+                    </tr>
+                    <tr data-arch="AVR">
+                      <td><strong>Leonardo</strong></td>
+                      <td>ATmega32U4</td>
+                      <td data-val="16">16</td>
+                      <td data-val="32">32</td>
+                      <td data-val="2.5">2.5</td>
+                      <td data-val="5">5</td>
+                      <td data-val="2012">2012</td>
+                      <td>Native USB (emulates mouse/keyboard HID)</td>
+                    </tr>
+                    <tr data-arch="ARM">
+                      <td><strong>Due</strong></td>
+                      <td>AT91SAM3X8E (Cortex-M3)</td>
+                      <td data-val="84">84</td>
+                      <td data-val="512">512</td>
+                      <td data-val="96">96</td>
+                      <td data-val="3.3">3.3</td>
+                      <td data-val="2012">2012</td>
+                      <td>First ARM-based Arduino, dual 12-bit DAC</td>
+                    </tr>
+                    <tr data-arch="ARM">
+                      <td><strong>Portenta H7</strong></td>
+                      <td>STM32H747XI (dual-core)</td>
+                      <td data-val="480">480</td>
+                      <td data-val="2048">2,048</td>
+                      <td data-val="1024">1,024</td>
+                      <td data-val="3.3">3.3</td>
+                      <td data-val="2020">2020</td>
+                      <td>Cortex-M7 + M4, Wi-Fi/BLE, industrial PRO line</td>
+                    </tr>
+                    <tr data-arch="ARM">
+                      <td><strong>GIGA R1 WiFi</strong></td>
+                      <td>STM32H747XI (dual-core)</td>
+                      <td data-val="480">480</td>
+                      <td data-val="2048">2,048</td>
+                      <td data-val="1024">1,024</td>
+                      <td data-val="3.3">3.3</td>
+                      <td data-val="2023">2023</td>
+                      <td>Mega footprint, 76 GPIO, audio jack, camera port</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-caption-note" id="boards-count-note">Showing 9 of 9 official Arduino boards. Click column headers to sort.</p>
+            </div>
+
+            <h3 id="shields">Shields</h3>
+            <p>
+              Arduino and third-party manufacturers produce modular expansion printed circuit boards called <strong>shields</strong> that stack directly on top of standard pin headers.<sup class="cite-ref"><a href="#ref-10" id="cite-10">[10]</a></sup> Common shields include motor drivers, Ethernet and Wi-Fi adapters, GPS receivers, microSD loggers, TFT touchscreens, and prototyping breadboard shields. Because pins on the Uno follow a widely adopted spacing convention, shields are often compatible across multiple board generations.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 3: Software
+             ================================================================ -->
+        <section class="wiki-section" id="software">
+          <div class="wiki-section-heading">
+            <h2>Software</h2>
+            <div class="section-actions">
+              <button type="button" class="section-edit-link" data-section="Software">[edit]</button>
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content clearfix">
+            <figure class="wiki-figure left">
+              <button type="button" class="figure-img-btn" data-lightbox data-caption="Simplified Arduino build and upload pipeline from an .ino sketch through compilation to the microcontroller's flash memory.">
+                <svg viewBox="0 0 280 205" role="img" aria-label="Arduino sketch compilation pipeline">
+                  <rect width="280" height="205" fill="#f8f9fa"/>
+                  <text x="140" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#202122">Sketch Upload Pipeline</text>
+                  <g font-family="sans-serif" text-anchor="middle">
+                    <rect x="40" y="34" width="200" height="28" rx="4" fill="#dceef0" stroke="#008184"/>
+                    <text x="140" y="52" font-size="10" font-weight="700" fill="#005054">1. Sketch (.ino / C++)</text>
+                    <line x1="140" y1="62" x2="140" y2="71" stroke="#54595d" stroke-width="1.6"/>
+                    <polygon points="136,70 144,70 140,76" fill="#54595d"/>
+
+                    <rect x="40" y="76" width="200" height="28" rx="4" fill="#e8eef7" stroke="#3366cc"/>
+                    <text x="140" y="94" font-size="10" font-weight="700" fill="#204080">2. Arduino Preprocessor</text>
+                    <line x1="140" y1="104" x2="140" y2="113" stroke="#54595d" stroke-width="1.6"/>
+                    <polygon points="136,112 144,112 140,118" fill="#54595d"/>
+
+                    <rect x="40" y="118" width="200" height="28" rx="4" fill="#fdf1e1" stroke="#d97706"/>
+                    <text x="140" y="136" font-size="10" font-weight="700" fill="#8a4b00">3. Cross-Compiler (GCC → .hex)</text>
+                    <line x1="140" y1="146" x2="140" y2="155" stroke="#54595d" stroke-width="1.6"/>
+                    <polygon points="136,154 144,154 140,160" fill="#54595d"/>
+
+                    <rect x="40" y="160" width="200" height="28" rx="4" fill="#e4f5ea" stroke="#2e7d32"/>
+                    <text x="140" y="178" font-size="10" font-weight="700" fill="#1b5e20">4. USB Bootloader → MCU Flash</text>
+                  </g>
+                </svg>
+              </button>
+              <figcaption>
+                <span>Build flow converting an Arduino sketch into machine code stored in onboard flash memory.</span>
+                <span class="zoom-indicator" aria-hidden="true">⤢</span>
+              </figcaption>
+            </figure>
+
+            <h3 id="arduino-ide">Arduino IDE</h3>
+            <p>
+              The <strong>Arduino integrated development environment (IDE)</strong> is a cross-platform application supporting Windows, macOS, and Linux.<sup class="cite-ref"><a href="#ref-4" id="cite-4b">[4]</a></sup> While the classic IDE 1.x series was written in Java and descended from Processing, <strong>Arduino IDE 2.x</strong>—released as stable in September 2022—is built on the Eclipse Theia framework and Monaco editor.<sup class="cite-ref"><a href="#ref-11" id="cite-11">[11]</a></sup> It adds modern developer tooling including code autocompletion, integrated Library and Board Managers, serial plotter, and live hardware debugging on supported boards.
+            </p>
+            <p>
+              In addition to desktop IDEs, developers can compile and upload code through the browser-based <strong>Arduino Cloud Editor</strong> or automate headless builds via the command-line <strong>Arduino CLI</strong>.<sup class="cite-ref"><a href="#ref-8" id="cite-8b">[8]</a></sup>
+            </p>
+
+            <h3 id="sketch-example">Sketch example</h3>
+            <p>
+              Every minimal Arduino program implements two functions: <code>setup()</code>, which runs once after power-on or reset, and <code>loop()</code>, which executes repeatedly until the board loses power.<sup class="cite-ref"><a href="#ref-4" id="cite-4c">[4]</a></sup> Below is the canonical <em>Blink</em> sketch with an interactive onboard LED simulator:
+            </p>
+
+            <div class="code-container">
+              <div class="code-header">
+                <span><strong>Blink.ino</strong> &nbsp;·&nbsp; C++ (Arduino API)</span>
+                <button type="button" class="copy-btn" id="copy-blink-btn" aria-label="Copy Blink sketch">Copy code</button>
+              </div>
+              <pre class="code-pre" id="blink-code-block"><code><span class="syn-c">// Runs once when you press reset or power the board</span>
+<span class="syn-t">void</span> <span class="syn-fn">setup</span>() {
+  <span class="syn-fn">pinMode</span>(<span class="syn-const">LED_BUILTIN</span>, <span class="syn-const">OUTPUT</span>);
+}
+
+<span class="syn-c">// Runs over and over again forever</span>
+<span class="syn-t">void</span> <span class="syn-fn">loop</span>() {
+  <span class="syn-fn">digitalWrite</span>(<span class="syn-const">LED_BUILTIN</span>, <span class="syn-const">HIGH</span>);  <span class="syn-c">// turn the LED on (5 V)</span>
+  <span class="syn-fn">delay</span>(<span class="syn-n code-delay-num">1000</span>);                      <span class="syn-c">// wait (milliseconds)</span>
+  <span class="syn-fn">digitalWrite</span>(<span class="syn-const">LED_BUILTIN</span>, <span class="syn-const">LOW</span>);   <span class="syn-c">// turn the LED off (0 V)</span>
+  <span class="syn-fn">delay</span>(<span class="syn-n code-delay-num">1000</span>);                      <span class="syn-c">// wait (milliseconds)</span>
+}</code></pre>
+              <div class="blink-sim" aria-label="Interactive Blink sketch LED simulator">
+                <div class="led-visual">
+                  <div class="led-bulb" id="sim-led-bulb" aria-hidden="true"></div>
+                  <span class="led-status-text" id="sim-led-status">Pin 13: LOW (0V) · #0</span>
+                </div>
+                <div class="sim-controls">
+                  <button type="button" class="sim-btn" id="sim-toggle-btn">Pause</button>
+                  <button type="button" class="sim-btn secondary" id="sim-reset-btn">Reset</button>
+                  <label class="sim-slider-wrap" for="sim-delay-slider">
+                    <span><code>delay()</code>:</span>
+                    <input type="range" class="sim-slider" id="sim-delay-slider" min="150" max="2000" step="50" value="1000">
+                    <strong id="sim-delay-val">1000 ms</strong>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="libraries">Libraries and bootloader</h3>
+            <p>
+              Arduino provides thousands of open-source software libraries via its Library Manager, abstracting low-level register manipulation for displays, ultrasonic rangefinders, servos, cryptographic protocols, MQTT clients, and machine-learning inference (such as TensorFlow Lite for Microcontrollers).<sup class="cite-ref"><a href="#ref-12" id="cite-12">[12]</a></sup>
+            </p>
+            <p>
+              To eliminate the need for an external hardware programmer, official boards ship pre-flashed with a small resident <strong>bootloader</strong> (for example, <em>Optiboot</em> on the Uno R3, occupying 512 bytes of flash). When a sketch upload begins, the host toggles the DTR serial line to reset the chip, letting the bootloader accept new firmware over USB before launching the user application.<sup class="cite-ref"><a href="#ref-10" id="cite-10b">[10]</a></sup>
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 4: Applications
+             ================================================================ -->
+        <section class="wiki-section" id="applications">
+          <div class="wiki-section-heading">
+            <h2>Applications</h2>
+            <div class="section-actions">
+              <button type="button" class="section-edit-link" data-section="Applications">[edit]</button>
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content">
+            <p>
+              Because Arduino lowers the barrier between software logic and physical electronics, it is deployed across education, hobbyist invention, research labs, and commercial prototyping:<sup class="cite-ref"><a href="#ref-5" id="cite-5b">[5]</a></sup>
+            </p>
+            <div class="apps-grid">
+              <div class="app-card">
+                <h4>STEM Education</h4>
+                <p>Adopted worldwide in secondary schools and universities to teach embedded programming, circuit fundamentals, physics logging, and systems engineering.</p>
+              </div>
+              <div class="app-card">
+                <h4>Internet of Things (IoT)</h4>
+                <p>Wi-Fi, Bluetooth, and LoRa-enabled boards power smart-home thermostats, agricultural soil monitors, air-quality nodes, and cloud telemetry gateways.</p>
+              </div>
+              <div class="app-card">
+                <h4>Robotics &amp; Automation</h4>
+                <p>Drives line-following robots, CNC controllers, 3D printer firmware (Marlin), quadcopter flight controllers, and articulated robotic arms.</p>
+              </div>
+              <div class="app-card">
+                <h4>Interactive Art &amp; Wearables</h4>
+                <p>Compact sewable variants like the LilyPad enable e-textiles, stage lighting controllers, MIDI instruments, and responsive museum installations.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 5: Licensing & Trademark
+             ================================================================ -->
+        <section class="wiki-section" id="licensing">
+          <div class="wiki-section-heading">
+            <h2>Licensing and trademark</h2>
+            <div class="section-actions">
+              <button type="button" class="section-edit-link" data-section="Licensing and trademark">[edit]</button>
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content">
+            <p>
+              While Arduino's reference schematics and board design files are freely licensed under Creative Commons Attribution-ShareAlike, the <strong>Arduino</strong> name and infinity logo are registered trademarks.<sup class="cite-ref"><a href="#ref-2" id="cite-2d">[2]</a></sup> Third-party manufacturers are encouraged to create and sell legally compliant <em>compatible</em> boards (often appending "-duino" to their brand names, such as <em>Freeduino</em> or <em>Boarduino</em>) as long as they do not misrepresent clones as genuine Arduino products.
+            </p>
+            <div class="ambox" role="note">
+              <svg class="ambox-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <circle cx="12" cy="8" r="0.8" fill="currentColor"/>
+              </svg>
+              <div>
+                <strong>Open-source distinction:</strong> Derivative boards must attribute the original Arduino design under CC BY-SA, and any firmware distributed as part of the core Arduino software library remains covered by the GNU LGPL.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 6: See Also
+             ================================================================ -->
+        <section class="wiki-section" id="see-also">
+          <div class="wiki-section-heading">
+            <h2>See also</h2>
+            <div class="section-actions">
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content">
+            <ul style="column-count:2; column-gap:28px;">
+              <li><a href="https://en.wikipedia.org/wiki/Raspberry_Pi" target="_blank" rel="noopener noreferrer">Raspberry Pi</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/ESP32" target="_blank" rel="noopener noreferrer">ESP32</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Microcontroller" target="_blank" rel="noopener noreferrer">Microcontroller</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Open-source_hardware" target="_blank" rel="noopener noreferrer">Open-source hardware</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/MicroPython" target="_blank" rel="noopener noreferrer">MicroPython</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Breadboard" target="_blank" rel="noopener noreferrer">Breadboard</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Internet_of_things" target="_blank" rel="noopener noreferrer">Internet of things</a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Maker_culture" target="_blank" rel="noopener noreferrer">Maker culture</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 7: References
+             ================================================================ -->
+        <section class="wiki-section" id="references">
+          <div class="wiki-section-heading">
+            <h2>References</h2>
+            <div class="section-actions">
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content">
+            <ol class="ref-list">
+              <li id="ref-1"><a class="ref-backlink" href="#cite-1" aria-label="Jump back to citation 1">^</a> Banzi, Massimo; Shiloh, Michael (2022). <em>Getting Started with Arduino</em> (4th ed.). Make Community. ISBN 978-1680456936.</li>
+              <li id="ref-2"><a class="ref-backlink" href="#cite-2" aria-label="Jump back to citation 2">^</a> Arduino SA. <a href="https://www.arduino.cc/en/trademark" target="_blank" rel="noopener noreferrer">"Arduino Trademark &amp; Open-Source Licensing Policy"</a>. <em>arduino.cc</em>.</li>
+              <li id="ref-3"><a class="ref-backlink" href="#cite-3" aria-label="Jump back to citation 3">^</a> Arduino Documentation. <a href="https://docs.arduino.cc/hardware/" target="_blank" rel="noopener noreferrer">"Arduino Hardware Reference &amp; Official Boards"</a>. <em>docs.arduino.cc</em>.</li>
+              <li id="ref-4"><a class="ref-backlink" href="#cite-4" aria-label="Jump back to citation 4">^</a> Arduino Language Reference. <a href="https://www.arduino.cc/reference/en/" target="_blank" rel="noopener noreferrer">"Sketches, setup(), and loop()"</a>. <em>arduino.cc</em>.</li>
+              <li id="ref-5"><a class="ref-backlink" href="#cite-5" aria-label="Jump back to citation 5">^</a> Margolis, Michael; Jepson, Brian; Weldin, Nicholas R. (2020). <em>Arduino Cookbook</em> (3rd ed.). O'Reilly Media. ISBN 978-1491903520.</li>
+              <li id="ref-6"><a class="ref-backlink" href="#cite-6" aria-label="Jump back to citation 6">^</a> Kushner, David (2011). <a href="https://spectrum.ieee.org/the-making-of-arduino" target="_blank" rel="noopener noreferrer">"The Making of Arduino"</a>. <em>IEEE Spectrum</em>.</li>
+              <li id="ref-7"><a class="ref-backlink" href="#cite-7" aria-label="Jump back to citation 7">^</a> Arduino Blog (October 2016). <a href="https://blog.arduino.cc/2016/10/01/two-arduinos-become-one/" target="_blank" rel="noopener noreferrer">"Two Arduinos become one"</a>. <em>blog.arduino.cc</em>.</li>
+              <li id="ref-8"><a class="ref-backlink" href="#cite-8" aria-label="Jump back to citation 8">^</a> Arduino SA. <a href="https://www.arduino.cc/pro" target="_blank" rel="noopener noreferrer">"Arduino Ecosystem: Maker, Education &amp; PRO"</a>. <em>arduino.cc</em>.</li>
+              <li id="ref-9"><a class="ref-backlink" href="#cite-9" aria-label="Jump back to citation 9">^</a> Arduino Documentation (June 2023). <a href="https://docs.arduino.cc/hardware/uno-r4-wifi/" target="_blank" rel="noopener noreferrer">"UNO R4 WiFi Product Reference Manual"</a>. <em>docs.arduino.cc</em>.</li>
+              <li id="ref-10"><a class="ref-backlink" href="#cite-10" aria-label="Jump back to citation 10">^</a> Monk, Simon (2016). <em>Programming Arduino: Getting Started with Sketches</em> (2nd ed.). McGraw-Hill Education. ISBN 978-1259641633.</li>
+              <li id="ref-11"><a class="ref-backlink" href="#cite-11" aria-label="Jump back to citation 11">^</a> Arduino Blog (September 2022). <a href="https://blog.arduino.cc/2022/09/14/its-here-please-welcome-arduino-ide-2-0/" target="_blank" rel="noopener noreferrer">"It's here: please welcome Arduino IDE 2.0"</a>. <em>blog.arduino.cc</em>.</li>
+              <li id="ref-12"><a class="ref-backlink" href="#cite-12" aria-label="Jump back to citation 12">^</a> Warden, Pete; Situnayake, Daniel (2019). <em>TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers</em>. O'Reilly Media.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             Section 8: External Links
+             ================================================================ -->
+        <section class="wiki-section" id="external-links">
+          <div class="wiki-section-heading">
+            <h2>External links</h2>
+            <div class="section-actions">
+              <button type="button" class="section-collapse-btn" aria-expanded="true">
+                <span class="chevron">▾</span><span class="collapse-label">Collapse</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiki-section-content">
+            <ul>
+              <li><a href="https://www.arduino.cc/" target="_blank" rel="noopener noreferrer">Official website</a></li>
+              <li><a href="https://docs.arduino.cc/" target="_blank" rel="noopener noreferrer">Arduino Documentation</a></li>
+              <li><a href="https://github.com/arduino" target="_blank" rel="noopener noreferrer">Arduino on GitHub</a></li>
+              <li><a href="https://forum.arduino.cc/" target="_blank" rel="noopener noreferrer">Arduino Community Forum</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Bottom Wikipedia Navbox -->
+        <div class="navbox" role="navigation" aria-label="Arduino navigation box">
+          <div class="navbox-title-bar">
+            <span class="navbox-mini-links">v · t · e</span>
+            <span>Arduino</span>
+            <button type="button" class="navbox-toggle-btn" id="navbox-toggle-btn" aria-expanded="true">[hide]</button>
+          </div>
+          <div class="navbox-body" id="navbox-body">
+            <table class="navbox-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Classic boards</th>
+                  <td>
+                    <a href="#official-boards">Uno R3</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">Nano</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">Mega 2560</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">Leonardo</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">Due</a><span class="hlist-sep">·</span>
+                    LilyPad
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Modern &amp; PRO</th>
+                  <td>
+                    <a href="#official-boards">Uno R4 Minima</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">Uno R4 WiFi</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">Portenta H7</a><span class="hlist-sep">·</span>
+                    <a href="#official-boards">GIGA R1 WiFi</a><span class="hlist-sep">·</span>
+                    Nicla Vision<span class="hlist-sep">·</span>
+                    Opta PLC
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Software</th>
+                  <td>
+                    <a href="#arduino-ide">Arduino IDE 1.x / 2.x</a><span class="hlist-sep">·</span>
+                    Arduino CLI<span class="hlist-sep">·</span>
+                    Arduino Cloud<span class="hlist-sep">·</span>
+                    <a href="#libraries">Libraries &amp; Optiboot</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">People</th>
+                  <td>
+                    Massimo Banzi<span class="hlist-sep">·</span>
+                    David Cuartielles<span class="hlist-sep">·</span>
+                    Tom Igoe<span class="hlist-sep">·</span>
+                    Gianluca Martino<span class="hlist-sep">·</span>
+                    David Mellis<span class="hlist-sep">·</span>
+                    Hernando Barragán
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Categories Bar -->
+        <div class="categories-bar" aria-label="Categories">
+          <a href="#top">Categories</a>:
+          <a href="#hardware">Arduino</a><span class="hlist-sep">|</span>
+          <a href="#hardware">Microcontrollers</a><span class="hlist-sep">|</span>
+          <a href="#licensing">Open-source hardware</a><span class="hlist-sep">|</span>
+          <a href="#history">Italian inventions</a><span class="hlist-sep">|</span>
+          <a href="#applications">Educational hardware</a><span class="hlist-sep">|</span>
+          <a href="#applications">Internet of things</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- Right Sidebar: Appearance Controls -->
+    <aside class="sidebar-right" id="appearance-sidebar" aria-label="Appearance settings">
+      <div class="sidebar-panel-header">
+        <h2 class="sidebar-panel-title">Appearance</h2>
+        <button type="button" class="sidebar-hide-btn" id="appearance-hide-btn">hide</button>
+      </div>
+
+      <div class="appearance-group">
+        <p class="appearance-label">Text</p>
+        <label class="radio-option"><input type="radio" name="text-size" value="small"> Small</label>
+        <label class="radio-option"><input type="radio" name="text-size" value="standard" checked> Standard</label>
+        <label class="radio-option"><input type="radio" name="text-size" value="large"> Large</label>
+      </div>
+
+      <div class="appearance-group">
+        <p class="appearance-label">Width</p>
+        <label class="radio-option"><input type="radio" name="page-width" value="standard" checked> Standard</label>
+        <label class="radio-option"><input type="radio" name="page-width" value="wide"> Wide</label>
+      </div>
+
+      <div class="appearance-group">
+        <p class="appearance-label">Color (beta)</p>
+        <label class="radio-option"><input type="radio" name="color-theme" value="auto" checked> Automatic</label>
+        <label class="radio-option"><input type="radio" name="color-theme" value="light"> Light</label>
+        <label class="radio-option"><input type="radio" name="color-theme" value="dark"> Dark</label>
+      </div>
+
+      <div class="appearance-meta-box">
+        <strong>Article summary</strong><br>
+        <span id="article-word-count">Calculating…</span><br>
+        Press <code>/</code> or <code>Ctrl+K</code> to search.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="wiki-footer" role="contentinfo">
+    <p>This page was last edited on 22 December 2026, at 19:59 (IST). Interactive encyclopedia showcase styled after Wikipedia's Vector 2022 skin.</p>
+    <p>Text is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 License</a>; additional terms may apply.</p>
+    <div class="footer-links">
+      <a href="#top">Back to top</a>
+      <a href="#references">References</a>
+      <a href="#licensing">Licensing</a>
+      <a href="#external-links">External links</a>
+    </div>
+    <div class="footer-badges">
+      <span class="footer-badge">Open-Source Documentation</span>
+      <span class="footer-badge">HTML5 · CSS3 · Vanilla JS</span>
+    </div>
+  </footer>
+
+  <!-- Citation Hover Preview Popover -->
+  <div class="cite-popover" id="cite-popover" role="tooltip" aria-live="polite">
+    <div class="cite-popover-header">
+      <span id="cite-popover-title">Reference</span>
+      <span style="font-weight:400;">Click to jump</span>
+    </div>
+    <div id="cite-popover-body"></div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="modal-dialog lightbox">
+      <div class="modal-header">
+        <h3 class="modal-title">Media Viewer</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close viewer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="lightbox-img" class="lightbox-img" alt="">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit / View Source Modal -->
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="edit-modal-title">View source — Arduino</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0; color:var(--text-muted);">Read-only wikitext preview for this offline HTML edition.</p>
+        <textarea class="wikitext-area" id="wikitext-area" readonly>{{Short description|Open-source hardware and software platform}}
+{{Infobox computer hardware
+| name = Arduino
+| developer = Arduino SA
+| type = Single-board microcontroller
+| release_date = 2005
+| website = {{URL|https://www.arduino.cc/}}
+}}
+
+'''Arduino''' is an Italian [[open-source hardware]] and software company, project, and user community that designs and manufactures single-board microcontrollers and microcontroller kits for building digital devices and interactive objects.
+
+== History ==
+The project began in 2005 at the Interaction Design Institute Ivrea in Ivrea, Italy, building on Hernando Barragán's ''Wiring'' thesis.
+
+== Hardware ==
+* Uno R3 (ATmega328P, 16 MHz, 5 V)
+* Uno R4 WiFi (Renesas RA4M1 + ESP32-S3, 48 MHz)
+* Nano, Mega 2560, Leonardo, Due, Portenta H7, GIGA R1 WiFi
+
+== Software ==
+Sketches implement <code>setup()</code> and <code>loop()</code> in C/C++ and are uploaded via the Arduino IDE 2.x or Arduino CLI.</textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+          <button type="button" class="sim-btn" id="copy-wikitext-btn">Copy wikitext</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revision History Modal -->
+  <div class="modal-backdrop" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="history-modal-title">Arduino — Revision history</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ul class="history-list">
+          <li>
+            <span class="history-date">22 Dec 2026, 19:59</span>
+            <span><strong>LocalAuthor</strong> — Created interactive Uno R3 pinout inspector, sortable board table, live LED Blink simulator, and Vector 2022 appearance controls.</span>
+          </li>
+          <li>
+            <span class="history-date">14 Jun 2023, 11:20</span>
+            <span><strong>HardwareEditor</strong> — Added Uno R4 Minima and Uno R4 WiFi specifications (Renesas RA4M1 &amp; ESP32-S3).</span>
+          </li>
+          <li>
+            <span class="history-date">15 Sep 2022, 16:40</span>
+            <span><strong>EmbeddedDev</strong> — Updated Software section to cover Arduino IDE 2.0 stable release.</span>
+          </li>
+          <li>
+            <span class="history-date">02 Oct 2016, 09:05</span>
+            <span><strong>WikiContrib</strong> — Documented October 2016 reunification settlement between Arduino LLC and Arduino S.r.l.</span>
+          </li>
+          <li>
+            <span class="history-date">18 May 2005, 14:12</span>
+            <span><strong>IvreaLab</strong> — Initial stub article describing the Arduino microcontroller board.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Talk Modal -->
+  <div class="modal-backdrop" id="talk-modal" role="dialog" aria-modal="true" aria-labelledby="talk-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="talk-modal-title">Talk:Arduino</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-top:0;">Board table comparison scope</h4>
+        <p>Keep the comparison table focused on representative flagship boards across AVR and 32-bit architectures so it remains scannable. Readers can sort by clock speed, flash, SRAM, logic voltage, or release year.</p>
+        <h4>Interactive widgets note</h4>
+        <p>The Uno R3 pinout diagram and Blink LED simulator are provided inline using semantic HTML, SVG, and vanilla JavaScript with full offline support and keyboard accessibility.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back-to-top button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <polyline points="5,12 10,7 15,12"/>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="wiki-toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
